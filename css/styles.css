@@ -1,3 +1,4 @@
+/* 
 ONG CONECTA-A3/
 ├── index.html
 ├── projetos.html
@@ -10,6 +11,7 @@ ONG CONECTA-A3/
 │   └── (outras imagens...)
 └── css/
 └── styles.css
+*/
 
 /* ------------------------------------------- */
 /* 0. SETUP INICIAL E IMPORTAÇÃO DE FONTES */
@@ -535,3 +537,118 @@ form select:valid:not(:focus) {
     }
 }
 /* Fim dos Breakpoints */
+
+/**
+ * ARQUIVO: styles.css
+ * SEÇÃO: Modo Escuro Acessível (Entrega IV)
+ * --------------------------------------------------------
+ * Implementação do Modo Escuro utilizando a Media Query 
+ * 'prefers-color-scheme: dark', que atende ao requisito 
+ * de Acessibilidade (WCAG 2.1).
+ */
+
+@media (prefers-color-scheme: dark) {
+    /* * 1. REVERSÃO DE VARIÁVEIS DO DESIGN SYSTEM
+     * O corpo inverte o fundo, e as cores primárias/secundárias 
+     * se ajustam para manter o contraste em fundos escuros.
+     */
+    :root {
+        /* Fundo principal: Escuro */
+        --color-background: #121212; 
+        /* Cor principal do texto: Claro */
+        --color-text-primary: #f0f0f0; 
+        --color-text-secondary: #aaaaaa;
+
+        /* Fundo dos componentes (Header, Footer, Cards): Escuro ligeiramente mais claro */
+        --color-component-background: #1e1e1e;
+        
+        /* Fundo de destaque para Cards/Seções: Escuro */
+        --color-light-background: #2c2c2c;
+
+        /* As cores base (Azul/Verde) permanecem as mesmas para identidade visual, mas podem ser ajustadas 
+           para serem mais vibrantes em fundo escuro se o contraste for um problema */
+        --color-primary-base: #4a90e2; /* Azul mais brilhante */
+        --color-secondary-base: #7ED321; /* Verde mais brilhante */
+
+        /* Borda/Divisor: Cinza escuro */
+        --color-border: #333333;
+    }
+
+    /* * 2. APLICAÇÃO GERAL 
+     */
+    body {
+        background-color: var(--color-background);
+        color: var(--color-text-primary);
+    }
+    
+    /* Reverte o Header e Footer */
+    header, footer {
+        background-color: var(--color-component-background);
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    /* Cores de Link e Navegação */
+    nav a, footer a {
+        color: var(--color-primary-base);
+    }
+    nav a:hover, footer a:hover {
+        color: var(--color-text-primary);
+    }
+    
+    /* Inverte o fundo dos títulos e seções que usam a cor clara */
+    h1, h2, h3, section {
+        color: var(--color-text-primary);
+    }
+
+    /* * 3. ESTILIZAÇÃO DE FORMULÁRIOS E INPUTS
+     */
+    input[type="text"], 
+    input[type="email"], 
+    input[type="tel"], 
+    input[type="date"], 
+    input[type="number"], 
+    select, 
+    textarea {
+        background-color: #1e1e1e; /* Fundo escuro para inputs */
+        color: var(--color-text-primary);
+        border: 1px solid var(--color-border);
+    }
+    input::placeholder, textarea::placeholder {
+        color: var(--color-text-secondary);
+    }
+    
+    /* Fieldset e Legendas */
+    fieldset {
+        border-color: var(--color-border);
+    }
+    legend {
+        color: var(--color-primary-base); /* Destaque */
+        background-color: var(--color-background);
+    }
+
+    /* * 4. ESTILOS DE FEEDBACK (ALERTAS)
+     */
+    .alert-success {
+        background-color: #10381e; /* Verde escuro */
+        color: #7ED321;
+        border-color: #1e6e3c;
+    }
+    .alert-error {
+        background-color: #4a1919; /* Vermelho escuro */
+        color: #f26666;
+        border-color: #8c2a2a;
+    }
+    
+    /* * 5. BOTÕES (Garantir que pareçam bem em fundo escuro) 
+     */
+    .btn-primary {
+        /* A cor primária deve brilhar no escuro */
+        background-color: var(--color-primary-base); 
+        color: var(--color-background); /* Texto escuro no botão brilhante */
+    }
+    .btn-secondary {
+        /* Botão secundário escuro e discreto */
+        background-color: var(--color-border); 
+        color: var(--color-text-primary);
+    }
+}
