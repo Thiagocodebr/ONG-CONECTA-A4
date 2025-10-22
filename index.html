@@ -2,77 +2,258 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONECTA-A3 | Conectando Ações de Apoio</title>
     
-    <meta name="description" content="ONG CONECTA: Promovendo educação e segurança alimentar em comunidades vulneráveis.">
-    <meta name="keywords" content="ONG, doação, voluntariado, educação, segurança alimentar, projetos sociais">
+    <!-- Link para o CSS de fundação -->
+    <link rel="stylesheet" href="css/styles.min.css">
     
-    <title>ONG CONECTA - Transformando Vidas Hoje</title> 
-    <link rel="stylesheet" href="css/styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400
+    <!-- Ícone de Font Awesome para o Menu Hamburger -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" xintegrity="sha512-Fo3rlrZj/k7ujTnHg4C+09+y1+Lh6w4+sD6p6d6JzFjJtC+10uJ8X9D1u8/2Uu7p7p0cK3B5F6eQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
-    
-   <header>
-    <div class="container">
-        <!-- Logo Otimizada (Com Caminho Corrigido) -->
-        <a href="index.html" accesskey="h" title="Página Inicial">
-            <picture>
-                <source srcset="img/logo.webp" type="image/webp">
-                <img src="img/logo.png" alt="Logotipo da ONG CONECTA: Mãos unidas" width="260">
-            </picture>
-        </a>
-        
-        <!-- ELEMENTOS DE CONTROLE DO MENU MOBILE -->
-        <!-- Checkbox invisível (controlado pelo CSS) -->
-        <input type="checkbox" id="menu-toggle"> 
-        <!-- Ícone Hamburger visível apenas no mobile -->
-        <label for="menu-toggle" class="hamburger">&#9776;</label> 
-        
-        <!-- NAVEGAÇÃO PRINCIPAL (links corrigidos) -->
-        <nav aria-label="Navegação principal do site">
-            <ul>
-                <li><a href="index.html">Início</a></li>
-                <li><a href="projetos.html">Projetos Sociais</a></li> 
-                <li><a href="cadastro.html">Cadastro e Contato</a></li>
-            </ul>
-        </nav>
-    </div>
-</header>
 
-    
+    <!-- 1. HEADER FIXO - Utiliza a classe 'fixed' e o layout responsivo -->
+    <header>
+        <div class="container">
+            <a href="index.html">
+                <img src="img/logo.png" alt="Logo ONG Conecta">
+            </a>
+            
+            <input type="checkbox" id="menu-toggle" class="sr-only">
+            <label for="menu-toggle" class="hamburger">&#9776;</label>
+
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">INÍCIO</a></li>
+                    <li><a href="projetos.html">PROJETOS</a></li>
+                    <li><a href="#quemsomos"></a></li>
+                    <li><a href="#contato"></a></li>
+                </ul>
+            </nav>
+            
+            <a href="cadastro.html" class="btn btn-primary btn-sm">DOE AGORA</a>
+
+            <button id="theme-toggle" class="theme-toggle" aria-label="Alternar para tema escuro ou claro">
+    <i class="fas fa-moon"></i> 
+</button>
+
+        </div>
+    </header>
+
+    <section class="hero-section section-padding" style="background-color: var(--color-text-dark);">
+        <div class="container hero-content">
+            <div class="hero-actions">
+                <a href="cadastro.html" class="btn btn-primary btn-lg">QUERO DOAR AGORA</a>
+                <a href="projetos.html" class="btn btn-dark btn-lg">VER PROJETOS</a>
+            </div>
+            
+            </div>
+    </section>
+
     <main>
-        <h1>Junte-se à Nossa Missão: Transforme Vidas Hoje!</h1>
         
-        <section id="chamada">
-            <h2>Nossos Projetos em Destaque</h2>
-            <p>Conheça o impacto do nosso trabalho em educação e segurança alimentar.</p>
+        <!-- SEÇÃO 1: HERO/DESTAQUE (Chamada Principal) -->
+        <section class="hero" style="padding: var(--spacing-xxl) 0;">
+            <div class="container grid-12-cols" style="align-items: center;">
+                
+                <!-- Conteúdo de Destaque (ocupa 7 colunas no desktop) -->
+                <div class="col-12 col-lg-7 col-md-12">
+                    <!-- Título Principal -->
+                    <h1>Conecte-se. Apoie. Transforme.</h1>
+                    
+                    <!-- Subtítulo / Slogan --> 
+                    <p style="font-size: var(--font-size-h3); color: var(--color-primary-dark); font-weight: 300; margin-bottom: var(--spacing-lg);">
+                        A ponte entre a sua ajuda e quem mais precisa. Juntos, construímos um futuro mais justo e sustentável.
+                    </p>
+                    
+                    <!-- Botões de Ação -->
+                    <a href="cadastro.html" class="btn btn-primary" style="margin-right: var(--spacing-md);">Quero Doar Agora</a>
+                    <a href="projetos.html" class="btn btn-secondary">Ver Projetos</a>
+                </div>
+
+                <!-- Imagem de Destaque (ocupa 5 colunas no desktop) -->
+                <div class="col-12 col-lg-5 col-md-12" style="text-align: center;">
+                    <!-- IMAGEM DO HERO AGORA USA O CAMINHO LOCAL: img/maosunidas.jpg -->
+                <figure>
+                    <picture>
+                        <source srcset="img/maosunidas.webp" type="image/webp">
+                        <img src="img/maosunidas.jpg" 
+                         alt="Ilustração de mãos de diversas etnias conectadas em apoio" 
+                         style="max-width: 100%; height: auto; border-radius: var(--border-radius); box-shadow: var(--shadow-default);">
+                         </picture>
+                </figure>
+                </div>
+            </div>
         </section>
 
-        <section id="projeto-acolher">
-            <h2>Projeto Acolher (Educação)</h2>
-            <p>Foco na Educação e Futuro. Oferecemos aulas de reforço e atividades socioemocionais para mais de 50 crianças.</p>
-        <figure>
-          <picture>
-            <source srcset="img/projeto_acolher.webp" type="image/webp">
-            <source srcset="img/projeto_acolher.jpg" type="image/jpeg">
-            <img src="img/projeto_acolher.png" alt="Crianças sorrindo em aula de reforço" width="600" loading="lazy">
-          </picture>
-        </figure>
+        <!-- SEÇÃO 2: QUEM SOMOS (Visão e Missão) -->
+        <section id="quemsomos"class="section-quemsomos">
+            <div class="container">
+                <h2 style="text-align: center; margin-bottom: var(--spacing-xl);">Quem Somos e O Que Nos Move</h2>
+                
+                <div class="grid-12-cols">
+                    
+                    <!-- VISÃO -->
+                    <div class="col-12 col-lg-6 col-md-6" style="padding: var(--spacing-md); border-right: 0.1rem solid var(--color-neutral-gray);">
+                        <h3 style="color: var(--color-secondary-base);">Visão</h3>
+                        <p>
+                            Ser reconhecida como a principal plataforma de apoio social e educacional no Brasil, inspirando a colaboração e promovendo a autonomia de comunidades carentes através de projetos sustentáveis.
+                        </p>
+                        <ul style="list-style-type: none; margin-left: 0;">
+                            <li><i class="fas fa-check-circle" style="color: var(--color-secondary-base); margin-right: var(--spacing-xs);"></i> Transparência total</li>
+                            <li><i class="fas fa-check-circle" style="color: var(--color-secondary-base); margin-right: var(--spacing-xs);"></i> Foco em Sustentabilidade</li>
+                            <li><i class="fas fa-check-circle" style="color: var(--color-secondary-base); margin-right: var(--spacing-xs);"></i> Impacto mensurável</li>
+                        </ul>
+                    </div>
+
+                    <!-- MISSÃO -->
+                    <div class="col-12 col-lg-6 col-md-6" style="padding: var(--spacing-md);">
+                        <h3 style="color: var(--color-primary-base);">Missão</h3>
+                        <p>
+                            Conectar doadores e voluntários a projetos sociais de alto impacto nas áreas de educação e segurança alimentar, garantindo que cada recurso seja direcionado com eficiência e carinho.
+                        </p>
+                        <p style="font-size: var(--font-size-small);">
+                            Desde a nossa fundação em 2023, já impactamos a vida de mais de 5.000 famílias.
+                        </p>
+                        <a href="#contato" class="btn btn-primary">Fale Conosco</a>
+                    </div>
+                </div>
+            </div>
         </section>
 
-        <section id="projeto-maos-na-massa">
-            <h2>Projeto Mãos na Massa (Segurança Alimentar)</h2>
-            <p>Garantia de Segurança Alimentar. Coordenamos a distribuição de cestas básicas e kits de higiene mensalmente.</p>
+        <!-- SEÇÃO 3: CHAMADA PARA PROJETOS (Card Grid Teaser) -->
+        
+            <section class="section-projetos"> <div class="container">
+        </div>
+</section>
+            <div class="container">
+                <h2 style="text-align: center; margin-bottom: var(--spacing-lg);">Nossos Projetos em Destaque</h2>
+                <p style="text-align: center; margin-bottom: var(--spacing-lg);">
+                    Veja como a sua doação é transformada em ação concreta.
+                </p>
+
+                <!-- Utilizando o CARD GRID definido no CSS -->
+                <div class="card-grid">
+                    
+                    <!-- Card 1: Alimentar -->
+                    <article class="card">
+                        <div class="card-img">
+                            <!-- IMAGEM DE ALTA QUALIDADE: Al
+                             imentação -->
+                        <figure>
+                             <picture>
+                                 <source srcset="img/mesafarta.webp" type="image/webp">
+                            <img src="img/mesafarta.jpg" alt="Mesa farta com alimentos frescos">
+                            </picture>
+                        </figure>
+                        </div>
+                        <div class="card-content">
+                            <span class="badge badge-alimentar">Alimentar</span>
+                            <h3>Cozinha Solidária</h3>
+                            <p>Entrega de 500 refeições diárias para pessoas em situação de rua no centro da cidade.</p>
+                        </div>
+                    </article>
+
+                    <!-- Card 2: Educação -->
+                    <article class="card">
+                        <div class="card-img">
+                            <!-- IMAGEM DE ALTA QUALIDADE: Educação -->
+                            <figure>
+                                <picture>
+                                    <source srcset="img/lendolivros.webp" type="image/webp">
+                            <img src="img/lendolivros.jpg" alt="Crianças estudando e lendo livros">
+                        </div>
+                        <div class="card-content">
+                            <span class="badge badge-educacao">Educação</span>
+                            <h3>Aulas de Reforço</h3>
+                            <p>Oferecendo reforço escolar de matemática e português para 150 crianças do ensino fundamental.</p>
+                        </div>
+                    </article>
+                    
+                    <!-- Card 3: Tecnologia/Digital -->
+                    <article class="card">
+                        <div class="card-img">
+                            <!-- IMAGEM DE ALTA QUALIDADE: Tecnologia -->
+                           <figure>
+                                <picture>
+                                    <source srcset="img/inclusao-digital.webp" type="image/webp">
+                            <img src="img/inclusao-digital.jpg" alt="Pessoas aprendendo a usar computadores">
+                            </picture>
+                            </figure>
+                        </div>
+                        <div class="card-content">
+                            <span class="badge badge-educacao">Tecnologia</span>
+                            <h3>Inclusão Digital</h3>
+                            <p>Curso básico de informática para adultos, capacitando-os para o mercado de trabalho.</p>
+                        </div>
+                    </article>
+
+                </div>
+                
+                <div style="text-align: center; margin-top: var(--spacing-lg);">
+                    <a href="projetos.html" class="btn btn-primary">Ver Todos os Projetos</a>
+                </div>
+            </div>
         </section>
+
+        <!-- SEÇÃO 4: CTA FINAL (Chamada para Doação) -->
+        <section class="cta-final">
+            <div class="container" style="text-align: center; color: var(--color-neutral-white);">
+                <h2 style="color: var(--color-neutral-white); margin-bottom: var(--spacing-sm);">Seu Apoio Transforma Vidas!</h2>
+                <p style="font-size: var(--font-size-nav); margin-bottom: var(--spacing-lg);">
+                    Um pequeno gesto faz uma grande diferença na vida de uma criança ou família.
+                </p>
+                <a href="cadastro.html" class="btn btn-secondary">Faça a Sua Doação Agora</a>
+            </div>
+        </section>
+
     </main>
-    
-    <footer>
-        <p>&copy; 2024 ONG CONECTA. Todos os direitos reservados.</p>
-        <p>Emergência: <a href="tel:+551199999999">Ligue Agora!</a></p>
+
+    <!-- 2. FOOTER -->
+    <footer id="contato"> 
+        <div class="container grid-12-cols">
+            
+            <!-- Coluna 1: Informações de Contato (4 colunas) -->
+            <div class="col-12 col-lg-4 col-md-12">
+                <h3 style="color: var(--color-neutral-white); border-bottom: 0.1rem solid var(--color-primary-base); padding-bottom: var(--spacing-xs);">Contato</h3>
+                <p><strong>Endereço:</strong> Rua da Cidadania, 123 - Centro, SP</p>
+                <p><strong>Email:</strong> contato@conecta-a3.org</p>
+                <p><strong>Telefone:</strong> (11) 99999-9999</p>
+            </div>
+            
+            <!-- Coluna 2: Links Rápidos (4 colunas) -->
+            <div class="col-12 col-lg-4 col-md-6">
+                <h3 style="color: var(--color-neutral-white); border-bottom: 0.1rem solid var(--color-primary-base); padding-bottom: var(--spacing-xs);">Links Rápidos</h3>
+                <ul style="list-style: none; margin-left: 0; padding-left: 0;">
+                    <li><a href="projetos.html" style="color: var(--color-neutral-light);">Projetos</a></li>
+                    <li><a href="#quemsomos" style="color: var(--color-neutral-light);">Quem Somos</a></li>
+                    <li><a href="cadastro.html" style="color: var(--color-neutral-light);">Seja Voluntário</a></li>
+                    <li><a href="#" style="color: var(--color-neutral-light);">Política de Privacidade</a></li>
+                </ul>
+            </div>
+            
+            <!-- Coluna 3: Redes Sociais (4 colunas) -->
+            <div class="col-12 col-lg-4 col-md-6">
+                <h3 style="color: var(--color-neutral-white); border-bottom: 0.1rem solid var(--color-primary-base); padding-bottom: var(--spacing-xs);">Siga-nos</h3>
+                <div class="social-links" style="font-size: 2.4rem;">
+                    <a href="#" style="color: var(--color-primary-base); margin-right: var(--spacing-sm);" aria-label="Acesse nosso Facebook"><i class="fab fa-facebook-square"></i></a>
+                    <a href="#" style="color: var(--color-primary-base); margin-right: var(--spacing-sm);" aria-label="Acesse nosso Instagram"><i class="fab fa-instagram-square"></i></a>
+                    <a href="#" style="color: var(--color-primary-base);" aria-label="Acesse nosso LinkedIn"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+
+            <!-- Direitos Autorais (Barra Inferior) -->
+            <div class="col-12" style="grid-column: span 12; text-align: center; border-top: 0.1rem solid var(--color-neutral-gray); padding-top: var(--spacing-sm); margin-top: var(--spacing-md);">
+                <p style="font-size: var(--font-size-small); margin-bottom: 0;">
+                    &copy; 2024 CONECTA-A3. Todos os direitos reservados.
+                </p>
+            </div>
+        </div>
     </footer>
 
-    <script src="js/script.js"></script>
-    
+    <!-- 3. SCRIPT JS -->
+    <script src="js/script.min.js"></script>
+
 </body>
 </html>
