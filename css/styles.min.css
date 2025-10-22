@@ -1,0 +1,719 @@
+/* 
+ONG CONECTA-A3/
+├── index.html
+├── projetos.html
+├── cadastro.html
+├── script.js
+├── README.md
+├── img/
+│   └── logo.png
+│   └── logo.webp
+│   └── (outras imagens...)
+└── css/
+└── styles.css
+*/
+
+/* // ---------------------------------------------------------------------------------------
+// ONG CONECTA-A3 | CSS GLOBAL E DE COMPONENTES
+// ---------------------------------------------------------------------------------------
+*/
+
+/* 1. VARIÁVEIS DE COR, TIPOGRAFIA E ESPAÇAMENTO (DESIGN TOKENS) */
+:root {
+    /* Cores Primárias (Azul) */
+    --color-primary-light: #60A5FA;
+    --color-primary-base: #3B82F6;
+    --color-primary-dark: #1D4ED8;
+    --color-primary-extradark: #1E40AF;
+
+    /* Cores Secundárias (Verde) */
+    --color-secondary-light: #6EE7B7;
+    --color-secondary-base: #10B981;
+    --color-secondary-dark: #059669;
+
+    /* Neutras */
+    --color-neutral-white: #FFFFFF;
+    --color-neutral-light: #F9FAFB;
+    --color-neutral-gray: #D1D5DB;
+    --color-neutral-dark: #374151;
+    --color-light-background: #F3F4F6;
+
+    /* Texto */
+    --color-text-dark: #1F2937;
+    --color-text-medium: #4B5563;
+    --color-text-light: #F9FAFB;
+
+    /* Espaçamento (Base: 1rem = 16px) */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 0.75rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-xxl: 4rem;
+
+    /* Tipografia */
+    --font-inter: 'Inter', sans-serif;
+    --font-size-base: 1rem;
+    --font-size-small: 0.875rem;
+    --font-size-h1: 3rem;
+    --font-size-h2: 2.25rem;
+    --font-size-h3: 1.875rem;
+    --font-size-h4: 1.5rem;
+
+    /* Elementos de Interface */
+    --border-radius-sm: 0.5rem;
+    --border-radius: 1rem;
+    --shadow-default: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* CARREGAMENTO DE FONTES */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
+
+/* 2. ESTILOS BASE E RESET */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 100%;
+}
+
+body {
+    font-family: var(--font-inter);
+    color: var(--color-text-dark);
+    background-color: var(--color-light-background);
+    line-height: 1.6;
+}
+
+h1 { font-size: var(--font-size-h1); font-weight: 900; line-height: 1.1; padding-top: 52px; }
+h2 { font-size: var(--font-size-h2); font-weight: 700; line-height: 1.2; }
+h3 { font-size: var(--font-size-h3); font-weight: 700; line-height: 1.3; }
+p { font-size: var(--font-size-base); color: var(--color-text-medium); margin-bottom: var(--spacing-md); }
+
+a {
+    color: var(--color-primary-base);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+}
+
+/* 3. CLASSES DE LAYOUT E UTILIDADES */
+
+/* Contêiner de Seção */
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg);
+    width: 100%;
+}
+
+/* Sistema de Grid 12 colunas */
+.grid-12-cols {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--spacing-lg);
+}
+
+/* Classes para responsividade do Grid */
+.col-12 { grid-column: span 12; }
+@media (min-width: 768px) {
+    .col-md-6 { grid-column: span 6; }
+    .col-md-4 { grid-column: span 4; }
+}
+@media (min-width: 1024px) {
+    .col-lg-4 { grid-column: span 4; }
+    .col-lg-3 { grid-column: span 3; }
+}
+
+/* Texto de acessibilidade que fica invisível */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* 4. ESTILOS DE COMPONENTES DE INTERFACE */
+
+/* --- BOTÕES (BUTTONS) --- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border: 2px solid transparent;
+    border-radius: var(--border-radius-sm);
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-sm);
+    font-size: var(--font-size-base);
+}
+
+/* Botão Primário (Azul) */
+.btn-primary {
+    background-color: var(--color-primary-base);
+    color: var(--color-text-light);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Botão Secundário (Verde) */
+.btn-secondary {
+    background-color: var(--color-secondary-base);
+    color: var(--color-text-light);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-secondary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Variações de Tamanho */
+.btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: var(--font-size-small);
+    box-shadow: none;
+}
+.btn-lg {
+    padding: 1rem 2rem;
+    font-size: var(--font-size-h4);
+}
+.btn-full-width {
+    width: 100%;
+}
+
+/* --- BADGES (TAGS DE PROJETO) --- */
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-sm);
+    text-transform: uppercase;
+}
+
+.badge-alimentar {
+    background-color: #FEE2E2;
+    color: #DC2626;
+}
+.badge-educacao, .badge-tecnologia, .badge-leitura {
+    background-color: #DBEAFE;
+    color: var(--color-primary-dark);
+}
+.badge-sustentabilidade, .badge-higiene {
+    background-color: var(--color-secondary-light);
+    color: var(--color-secondary-dark);
+}
+
+/* --- CARDS (PROJETOS) --- */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-xl);
+    margin-top: var(--spacing-xl);
+}
+
+.card {
+    background-color: var(--color-neutral-white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-default);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-xl);
+}
+
+.card-img {
+    height: 200px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.card-img img:hover {
+    transform: scale(1.05);
+}
+
+.card-content {
+    padding: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-content h3 {
+    font-size: 1.25rem;
+    margin-bottom: var(--spacing-xs);
+    line-height: 1;
+}
+
+/* 5. HEADER E NAVEGAÇÃO */
+
+header {
+    background-color: var(--color-neutral-white); /* Cor de fundo CLARA padrão */
+    padding: 0.1px 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 50;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden; /* Consolidado */
+}
+
+header .container {
+    display: flex; /* Adicionado para Desktop/Todas as telas */
+    align-items: center;
+    justify-content: space-between;
+    position: relative; /* Essencial para o botão de tema */
+}
+
+header img {
+    max-height: 120px;
+    width: 200px;
+}
+
+/* Menu Hamburger e Navegação */
+#menu-toggle {
+    display: none; /* Esconde o checkbox invisível */
+}
+
+.hamburger {
+    display: none; /* Esconde por padrão (desktop) */
+    font-size: var(--font-size-h3);
+    color: var(--color-primary-dark);
+    cursor: pointer;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: var(--spacing-lg);
+    align-items: center;
+    justify-content: flex-end;
+}
+
+nav a {
+    color: var(--color-text-medium);
+    font-weight: 600;
+    padding: 0.5rem 0;
+    transition: color 0.3s ease;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--color-primary-base);
+    text-decoration: none;
+}
+
+/* 6. ESTILOS DE FORMULÁRIO (cadastro.html) */
+
+.form-card {
+    background-color: var(--color-neutral-white);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-default);
+    max-width: 60rem;
+    margin: 0 auto;
+}
+
+fieldset {
+    border: 1px solid var(--color-neutral-gray);
+    border-radius: var(--border-radius-sm);
+    padding: var(--spacing-lg);
+    margin-top: var(--spacing-xl);
+}
+
+legend {
+    font-size: var(--font-size-h4);
+    font-weight: 600;
+    color: var(--color-primary-dark);
+    padding: 0 var(--spacing-sm);
+}
+
+.form-group {
+    margin-bottom: var(--spacing-lg);
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: var(--spacing-xs);
+    font-weight: 500;
+    color: var(--color-text-dark);
+}
+
+.form-group input:not([type="radio"]),
+.form-group select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-neutral-gray);
+    border-radius: var(--border-radius-sm);
+    font-size: var(--font-size-base);
+    color: var(--color-text-dark);
+    background-color: var(--color-neutral-light);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--color-primary-base);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+    outline: none;
+}
+
+.help-text {
+    display: block;
+    margin-top: var(--spacing-xs);
+    font-size: var(--font-size-small);
+    color: var(--color-text-medium);
+}
+
+/* Estilo para Radio/Checkbox groups */
+.radio-group, .checkbox-group {
+    display: flex;
+    gap: var(--spacing-lg);
+    flex-wrap: wrap;
+}
+
+/* 7. ESTILOS DE MENSAGEM (FEEDBACK) */
+.alert-success {
+    background-color: var(--color-secondary-light);
+    color: var(--color-secondary-dark);
+    border: 1px solid var(--color-secondary-base);
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-sm);
+}
+
+.alert-error {
+    background-color: #FEE2E2;
+    color: #DC2626;
+    border: 1px solid #F87171;
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-sm);
+}
+
+
+/* 8. FOOTER */
+footer {
+    padding: var(--spacing-xxl) 0 var(--spacing-lg);
+    background-color: var(--color-text-dark);
+    color: var(--color-text-light);
+}
+
+footer a {
+    color: var(--color-neutral-light);
+    transition: color 0.3s ease;
+}
+
+footer a:hover {
+    color: var(--color-primary-base);
+    text-decoration: underline;
+}
+
+.social-links a {
+    color: var(--color-primary-base) !important;
+    font-size: var(--font-size-h2);
+    margin-right: var(--spacing-md);
+}
+
+/* ESTILOS DA SEÇÃO "QUEM SOMOS" */
+#quemsomos {
+    background-color: black;
+    padding: var(--spacing-xxl) 0;
+}
+#quemsomos h2,
+#quemsomos h3,
+#quemsomos p,
+#quemsomos ul,
+#quemsomos li {
+    color: var(--color-neutral-white);
+}
+#quemsomos .fas {
+    color: var(--color-primary-base) !important;
+}
+
+
+/* 9. MEDIA QUERIES (RESPONSIVIDADE) */
+
+@media (max-width: 1024px) {
+    h1 { font-size: 2.5rem; }
+    h2 { font-size: 2rem; }
+}
+
+@media (max-width: 768px) {
+    /* Ajusta Títulos */
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.75rem; }
+
+    /* Mostra o Menu Hamburger */
+    .hamburger {
+        display: flex;
+        align-items: center;
+    }
+
+    /* Esconde a navegação no layout normal do header */
+    nav {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--color-neutral-white);
+        box-shadow: var(--shadow-default);
+        z-index: 49;
+        padding: var(--spacing-md) 0;
+    }
+
+    nav ul {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0 var(--spacing-lg);
+        width: 100%;
+        gap: 0;
+    }
+
+    nav ul li {
+        width: 100%;
+        border-bottom: 1px solid var(--color-neutral-light);
+    }
+
+    nav ul li:last-child {
+        border-bottom: none;
+        margin-top: var(--spacing-sm);
+    }
+
+    nav a {
+        display: block;
+        padding: 0.75rem var(--spacing-xs);
+        width: 100%;
+    }
+
+    /* Quando o checkbox invisível é marcado, mostra a navegação */
+    #menu-toggle:checked ~ .hamburger + nav {
+        display: flex;
+    }
+
+    /* FOOTER */
+    footer .grid-12-cols {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-xl);
+    }
+
+    /* Formulário (Quebra Número e Complemento) */
+    .form-group.grid-12-cols {
+        flex-direction: column;
+    }
+    .form-group.grid-12-cols > div {
+        flex: none !important;
+        width: 100%;
+    }
+}
+
+/* ======================================================= */
+/* 10. ESTILOS DO BOTÃO DE TEMA E VARIÁVEIS DO MODO ESCURO */
+/* ======================================================= */
+
+.theme-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.7rem;
+    transition: color 0.3s ease;
+    margin-left: var(--spacing-md);
+    padding: var(--spacing-xs);
+    outline: none;
+
+    /* POSICIONAMENTO FINAL */
+    position: absolute;
+    right: var(--spacing-lg); /* Posiciona-o na lateral direita */
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 100;
+}
+
+/* Foco Visível para Navegação por Teclado */
+.theme-toggle:focus {
+    outline: 0.2rem solid var(--color-primary-base);
+    outline-offset: 0.3rem;
+    border-radius: 0.5rem;
+}
+
+/* Cor do ÍCONE no Modo CLARO */
+.theme-toggle i {
+    color: var(--color-text-dark) !important;
+}
+
+
+.section-projetos {
+    background-color: var(--color-neutral-light);
+}
+
+/* ------------------------------------------- */
+/* DEFINIÇÃO DO TEMA ESCURO (Alto Contraste) */
+/* ------------------------------------------- */
+
+body.dark-mode {
+    /* Fundo escuro */
+    --color-bg-primary: #121212;
+    --color-bg-secondary: #1E1E1E;
+
+    /* Texto CLARO (Alto Contraste: WCAG 2.1 AA) */
+    --color-text-dark: #FFFFFF;
+    --color-text-medium: #D1D5DB;
+    --color-text-light: #F0F0F0;
+
+    /* Cores de Destaque */
+    --color-primary-base: #FFD700;
+    --color-primary-dark: #FFFFFF;
+    --color-secondary-base: #00BFFF;
+
+    /* APLICAÇÃO: Cor de fundo e texto principal */
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-dark);
+    css.form-section label, .form-section small.help-text,. form-section legend, .form-section p, .form-section fieldset {color: var(--color-neutral-white);}
+
+    .form-section label, .form-section legend, .form-sextion small.help-text, .form-section p, .form-section fieldset {color: #fff !impotant; background: transparent !important;}
+}
+
+/* ------------------------------------------- */
+/* REGRAS DE CONTRASTE ESPECÍFICAS (SOBRESCREVE TUDO) */
+/* ------------------------------------------- */
+
+/* Cor do ÍCONE no Modo ESCURO */
+body.dark-mode .theme-toggle i {
+    color: #FFD700 !important;
+}
+
+/* Fundo do header/footer no Modo Escuro */
+body.dark-mode header,
+body.dark-mode footer {
+    background-color: var(--color-bg-secondary);
+    color: var(--color-text-light); /* Cor do texto principal do footer */
+}
+
+/* Corrigir elementos de texto */
+body.dark-mode p {
+    color: var(--color-text-medium);
+}
+body.dark-mode h1, body.dark-mode h2, body.dark-mode h3 {
+    color: var(--color-text-dark);
+}
+/* Regra da navegação, mantida sem a regra do footer */
+body.dark-mode nav a {
+    color: var(--color-text-medium);
+}
+body.dark-mode nav a:hover {
+    color: var(--color-primary-base);
+}
+
+/* Corrigir o contraste de outros elementos (cards e formulário) */
+body.dark-mode .card,
+body.dark-mode .form-card {
+    background-color: var(--color-bg-secondary);
+    border: 0.1rem solid #333333;
+}
+body.dark-mode .card h3 {
+    color: var(--color-primary-dark);
+}
+body.dark-mode .btn-primary {
+    background-color: var(--color-primary-base);
+    color: #121212; /* Texto preto para alto contraste no amarelo */
+}
+body.dark-mode .section-projetos {
+    background-color: var(--color-bg-secondary);
+}
+body.dark-mode .form-group input:not([type="radio"]),
+body.dark-mode .form-group select {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-dark);
+    border-color: #333333;
+}
+
+
+/* ------------------------------------------- */
+/* REGRAS DE CONTRASTE ESPECÍFICAS (SOBRESCREVE TUDO) */
+/* ------------------------------------------- */
+
+/* ... (regras anteriores) ... */
+
+
+/* Corrigir o contraste de outros elementos (cards e formulário) */
+body.dark-mode .card,
+body.dark-mode .form-card {
+    /* ... (mantido) ... */
+}
+/* ... (regras anteriores) ... */
+body.dark-mode .form-group input:not([type="radio"]),
+body.dark-mode .form-group select {
+    /* ... (mantido) ... */
+}
+
+
+/* ------------------------------------------- */
+/* CORREÇÃO FINAL E CRÍTICA DO RODAPÉ (Regra ÚNICA) */
+/* ------------------------------------------- */
+
+/* 1. Garante que o fundo escuro do Footer e a cor de texto base sejam aplicadas */
+body.dark-mode footer {
+    background-color: var(--color-bg-secondary);
+    /* Força a cor de texto base do footer para CLARO */
+    color: var(--color-text-light) !important; 
+}
+
+/* 2. Regra CRÍTICA: Força todos os textos estruturais (H3, P, strong) a ficarem CLAROS */
+body.dark-mode footer p,
+body.dark-mode footer h3,
+body.dark-mode footer strong {
+    color: var(--color-text-light) !important;
+}
+
+/* 3. Regra para links dentro do footer (A) */
+body.dark-mode footer a {
+    /* Força a cor CLARA para os links do rodapé, resolvendo a invisibilidade */
+    /* Mantendo a cor 'neutral-light' para contraste */
+    color: var(--color-neutral-light) !important; 
+}
+
+body.dark-mode footer a:hover {
+    /* Garante um hover visível (Amarelo de Alto Contraste) */
+    color: var(--color-primary-base) !important;
+}
+
+/* Regra para ícones de redes sociais (fa-*) no modo escuro. */
+body.dark-mode .social-links a {
+    /* Usamos o Amarelo de Alto Contraste para os ícones */
+    color: var(--color-primary-base) !important; 
+}

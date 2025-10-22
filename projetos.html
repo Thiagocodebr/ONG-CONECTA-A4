@@ -2,89 +2,250 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projetos | CONECTA-A3</title>
     
-    <meta name="description" content="ONG CONECTA: Promovendo educação e segurança alimentar em comunidades vulneráveis.">
-    <meta name="keywords" content="ONG, doação, voluntariado, educação, segurança alimentar, projetos sociais">
+    <!-- Link para o CSS de fundação -->
+    <link rel="stylesheet" href="css/styles.min.css">
     
-    <title>Projetos Sociais | ONG CONECTA</title> <!-- Título atualizado -->
-     <link rel="stylesheet" href="css/styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400
-
+    <!-- Ícone de Font Awesome para o Menu Hamburger e Ícones de Projeto -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" xintegrity="sha512-Fo3rlrZj/k7ujTnHg4C+09+y1+Lh6w4+sD6p6d6JzFjJtC+10uJ8X9D1u8/2Uu7p7p0cK3B5F6eQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
-    
-   <header>
-    <div class="container">
-        <!-- Logo Otimizada (Com Caminho Corrigido) -->
-        <a href="index.html" accesskey="h" title="Página Inicial">
-            <picture>
-                <source srcset="img/logo.webp" type="image/webp">
-                <img src="img/logo.png" alt="Logotipo da ONG CONECTA: Mãos unidas" width="260">
-            </picture>
-        </a>
-        
-        <!-- ELEMENTOS DE CONTROLE DO MENU MOBILE -->
-        <!-- Checkbox invisível (controlado pelo CSS) -->
-        <input type="checkbox" id="menu-toggle"> 
-        <!-- Ícone Hamburger visível apenas no mobile -->
-        <label for="menu-toggle" class="hamburger">&#9776;</label> 
-        
-        <!-- NAVEGAÇÃO PRINCIPAL (links corrigidos) -->
-        <nav aria-label="Navegação principal do site">
-            <ul>
-                <li><a href="index.html">Início</a></li>
-                <li><a href="projetos.html">Projetos Sociais</a></li> 
-                <li><a href="cadastro.html">Cadastro e Contato</a></li>
-            </ul>
-        </nav>
-    </div>
-</header>
 
-    
+    <!-- HEADER FIXO (Reutilizado do index.html) -->
+    <header>
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+            
+            <!-- LOGO: Altura ajustada (8rem) -->
+            <a href="index.html">
+                <img src="img/logo.png" alt="Logo CONECTA-A4" style="height: 8rem; width: auto;">
+            </a>
+
+            <!-- Menu Toggler e Hamburger Icon (para responsividade) -->
+            <input type="checkbox" id="menu-toggle">
+            <label for="menu-toggle" class="hamburger">
+                <i class="fas fa-bars"></i>
+            </label>
+
+            <!-- NAVEGAÇÃO PRINCIPAL -->
+            <nav>
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="projetos.html">Projetos</a></li>
+                    <li><a href="index.html#quemsomos">Quem Somos</a></li>
+                    <li><a href="index.html#contato">Contato</a></li>
+                    <li><a href="cadastro.html" class="btn btn-secondary">Doe Agora</a></li>
+
+                    <button id="theme-toggle" class="theme-toggle" aria-label="Alternar para tema escuro ou claro">
+    <i class="fas fa-moon"></i> 
+</button>
+
+                </ul>
+            </nav>
+        </div>
+    </header>
+
     <main>
-        <!-- Título principal atualizado -->
-        <h1>Conheça Nossos Projetos e Faça Parte</h1>
         
-        <figure>
-            <picture>
-                <source srcset="img/equipe.webp" type="image/webp">
-                <source srcset="img/equipe.jpg" type="image/jpeg">
-                <!-- Caminhos de imagem já estavam corretos -->
-                <img src="img/equipe.png" alt="Foto da equipe de voluntários da ONG CONECTA sorrindo" width="600" loading="lazy">
-            </picture>  
-            <figcaption>Nossa equipe de voluntários dedicados, a força motriz da ONG CONECTA.</figcaption>
-        </figure>
-        
-        <section id="nossa-missao">
-            <h2>Nossa Missão</h2>
-            <p>Promover o desenvolvimento humano e social em comunidades vulneráveis, oferecendo ferramentas para a **educação** e garantindo a **segurança alimentar** de forma digna e sustentável.</p>
-            <p>Acreditamos que todo indivíduo merece as mesmas oportunidades para construir um futuro melhor.</p>
+        <!-- SEÇÃO DE DESTAQUE DA PÁGINA (Título) -->
+        <section class="page-hero" style="padding-top: calc(var(--spacing-xxl) * 1.5); padding-bottom: var(--spacing-xl);">
+            <div class="container" style="text-align: center;">
+                <h1 style="color: var(--color-primary-dark); margin-bottom: var(--spacing-sm);">Conheça Todos os Nossos Projetos</h1>
+                <p style="font-size: var(--font-size-h4); color: var(--color-text-medium);">
+                    Selecione uma causa e descubra como sua colaboração pode mudar uma comunidade.
+                </p>
+
+                <!-- Área de Filtros (Placeholder para futura funcionalidade JS) -->
+                <div class="filter-controls" style="margin-top: var(--spacing-lg);">
+                    <a href="javascript:void(0)" class="btn btn-primary btn-sm" data-filter="all" role="button">Todos os Projetos</a>
+                    <a href="javascript:void(0)" class="btn btn-secondary btn-sm" data-filter="alimentar" role="button">Segurança Alimentar</a>
+                    <a href="javascript:void(0)" class="btn btn-secondary btn-sm" data-filter="educacao"role="button">Educação & Tecnologia</a>
+                </div>
+            </div>
         </section>
-        
-        <section id="nossos-valores">
-            <h2>Nossos Valores e Compromisso</h2>
-            
-            <ul>
-                <li>**Transparência:** Prestação de contas clara para todos os doadores e parceiros.</li>
-                <li>**Ética:** Condução de todas as atividades com integridade e respeito.</li>
-                <li>**Impacto:** Foco em resultados mensuráveis que transformam vidas de forma duradoura.</li>
-                <li>**Comunidade:** Valorização da participação ativa dos moradores locais nos projetos.</li>
-            </ul>
-            
-            <p>Queremos que você faça parte desta história. Saiba mais sobre o que fazemos na seção de projetos.</p>
-            <!-- Link interno permanece inalterado se a seção de projetos estiver no index -->
-            <p><a href="index.html#projeto-acolher">Ver Projeto Acolher</a></p>
+
+        <!-- SEÇÃO PRINCIPAL: LISTAGEM DE PROJETOS EM GRID -->
+        <section style="padding-top: var(--spacing-lg); padding-bottom: var(--spacing-xxl);">
+            <div class="container">
+                
+                <!-- GRID DE CARDS PRINCIPAL -->
+                <div class="card-grid">
+                    
+                    <!-- PROJETO 1: Cozinha Solidária (Alimentar) -->
+                    <article class="card">
+                        <div class="card-img">
+                            <!-- Imagem: Alimentação (Unsplash URL para garantir exibição) -->
+                        <figure
+                            <picture>
+                                <source srcset="img/cozinha-solidaria.webp" type="image/webp">
+                            <img src="img/cozinha-solidaria.jpg" alt="Refeições preparadas em cozinha comunitária.">
+                            </picture>
+                        </figure>
+                        </div>
+                        <div class="card-content">
+                            <span class="badge badge-alimentar">Alimentar</span>
+                            <h3>Cozinha Solidária: Refeições Diárias</h3>
+                            <p>Fornecimento contínuo de 500 refeições nutritivas por dia para famílias em vulnerabilidade social.</p>
+                            <a href="cadastro.html" class="btn btn-primary btn-full-width">Apoiar Este Projeto</a>
+                        </div>
+                    </article>
+
+                    <!-- PROJETO 2: Reforço Escolar (Educação) -->
+                    <article class="card">
+                        <div class="card-img">
+                            <!-- Imagem: Educação (Unsplash URL) -->
+                      <figure
+                        <picture>
+                            <source srcset="img/aulareforco.webp" type="image/webp">
+                            <img src="img/aulareforco.jpg" alt="Crianças estudando em sala de aula.">
+                        </picture>
+                      </figure>
+                        </div>
+                        <div class="card-content">
+                            <span class="badge badge-educacao">Educação</span>
+                            <h3>Aulas de Reforço em Matemática e Português</h3>
+                            <p>Programa que atende 150 crianças do ensino fundamental, reduzindo a evasão e melhorando notas.</p>
+                            <a href="cadastro.html" class="btn btn-primary btn-full-width">Apoiar Este Projeto</a>
+                        </div>
+                    </article>
+                    
+                    <!-- PROJETO 3: Inclusão Digital (Educação) -->
+                    <article class="card">
+                        <div class="card-img">
+                            <!-- Imagem: Tecnologia (Unsplash URL) -->
+                           <figure>
+                            <picture>
+                                <source srcset="img/informatica-basica.webp" type="image/webp">
+                            <img src="img/informatica-basica.jpg" alt="Pessoas aprendendo informática básica.">
+                            </picture>
+                            </figure>
+                        </div>
+                        <div class="card-content">
+                            <span class="badge badge-educacao">Tecnologia</span>
+                            <h3>Capacitação em Informática Básica</h3>
+                            <p>Curso gratuito para adultos, focado em ferramentas essenciais para recolocação no mercado de trabalho.</p>
+                            <a href="cadastro.html" class="btn btn-primary btn-full-width">Apoiar Este Projeto</a>
+                        </div>
+                    </article>
+                    
+                    <!-- PROJETO 4: Hortas Comunitárias (Alimentar + Sustentabilidade) -->
+                    <article class="card">
+                        <div class="card-img">
+                            <!-- Imagem: Hortas (Unsplash URL) -->
+                    <figure>
+                        <picture>
+                                <source srcset="img/horta-comunitaria.webp" type="image/webp">
+                            <img src="img/horta-comunitaria.jpg" alt="Horta comunitária sendo cultivada.">
+                        </picture>
+                    </figure>
+                        </div>
+                        <div class="card-content">
+                            <span class="badge badge-alimentar">Sustentabilidade</span>
+                            <h3>Círculo Verde: Hortas Comunitárias</h3>
+                            <p>Criação de hortas em espaços ociosos, promovendo a educação ambiental e segurança alimentar local.</p>
+                            <a href="cadastro.html" class="btn btn-primary btn-full-width">Apoiar Este Projeto</a>
+                        </div>
+                    </article>
+                    
+                    <!-- PROJETO 5: Leitura para Todos (Educação) -->
+                    <article class="card">
+                        <div class="card-img">
+                            <!-- Imagem: Livros (Unsplash URL) -->
+                    <figure>
+                            <picture>
+                                    <source srcset="img/biblioteca-movel.webp" type="image/webp">
+                            <img src="img/biblioteca-movel.jpg" alt="Muitos livros empilhados.">
+                        </picture>
+                        </figure>
+
+                        </div>
+                        <div class="card-content">
+                            <span class="badge badge-educacao">Leitura</span>
+                            <h3>Bibliotecas Populares Móveis</h3>
+                            <p>Distribuição e empréstimo de livros em bairros de baixa renda, incentivando o hábito da leitura.</p>
+                            <a href="cadastro.html" class="btn btn-primary btn-full-width">Apoiar Este Projeto</a>
+                        </div>
+                    </article>
+
+                    <!-- PROJETO 6: Kit de Higiene (Saúde/Alimentar) -->
+                    <article class="card">
+                        <div class="card-img">
+                            <!-- Imagem: Kit de Higiene (Unsplash URL) -->
+                    <figure>
+                        <picture>
+                                <source srcset="img/higiene-pessoal.webp" type="image/webp">
+                            <img src="img/higiene-pessoal.jpg" alt="Itens de higiene básica.">
+                        </picture>
+                    </figure>
+
+                        </div>
+                        <div class="card-content">
+                            <span class="badge badge-alimentar">Higiene</span>
+                            <h3>Kits de Dignidade</h3>
+                            <p>Distribuição de kits de higiene pessoal (sabonete, pasta, escova) para famílias e moradores de rua.</p>
+                            <a href="cadastro.html" class="btn btn-primary btn-full-width">Apoiar Este Projeto</a>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- CTA SECUNDÁRIA (Rodapé da Seção) -->
+                <div style="text-align: center; margin-top: var(--spacing-xxl);">
+                    <p style="font-size: var(--font-size-h4);">
+                        Seja você um voluntário ou um doador, sua energia é essencial para o CONECTA-A3.
+                    </p>
+                    <a href="cadastro.html" class="btn btn-primary btn-lg">Quero Participar!</a>
+                </div>
+            </div>
         </section>
 
     </main>
-    
-    <footer>
-        <p>&copy; 2024 ONG CONECTA. Todos os direitos reservados.</p>
-        <p>Emergência: <a href="tel:+551199999999">Ligue Agora!</a></p>
+
+    <!-- FOOTER (Reutilizado do index.html) -->
+    <footer id="contato">
+        <div class="container grid-12-cols">
+            
+            <!-- Coluna 1: Informações de Contato (4 colunas) -->
+            <div class="col-12 col-lg-4 col-md-12">
+                <h3 style="color: var(--color-neutral-white); border-bottom: 0.1rem solid var(--color-primary-base); padding-bottom: var(--spacing-xs);">Contato</h3>
+                <p><strong>Endereço:</strong> Rua da Cidadania, 123 - Centro, SP</p>
+                <p><strong>Email:</strong> contato@conecta-a3.org</p>
+                <p><strong>Telefone:</strong> (11) 99999-9999</p>
+            </div>
+            
+            <!-- Coluna 2: Links Rápidos (4 colunas) -->
+            <div class="col-12 col-lg-4 col-md-6">
+                <h3 style="color: var(--color-neutral-white); border-bottom: 0.1rem solid var(--color-primary-base); padding-bottom: var(--spacing-xs);">Links Rápidos</h3>
+                <ul style="list-style: none; margin-left: 0; padding-left: 0;">
+                    <li><a href="projetos.html" style="color: var(--color-neutral-light);">Projetos</a></li>
+                    <li><a href="index.html#quemsomos" style="color: var(--color-neutral-light);">Quem Somos</a></li>
+                    <li><a href="cadastro.html" style="color: var(--color-neutral-light);">Seja Voluntário</a></li>
+                    <li><a href="politica-de-privacidade.html" style="color: var(--color-neutral-light);"></a></li>
+                </ul>
+            </div>
+            
+            <!-- Coluna 3: Redes Sociais (4 colunas) -->
+            <div class="col-12 col-lg-4 col-md-6">
+                <h3 style="color: var(--color-neutral-white); border-bottom: 0.1rem solid var(--color-primary-base); padding-bottom: var(--spacing-xs);">Siga-nos</h3>
+                <div class="social-links" style="font-size: 2.4rem;">
+                    <a href="#" style="color: var(--color-primary-base); margin-right: var(--spacing-sm);"><i class="fab fa-facebook-square"></i></a>
+                    <a href="#" style="color: var(--color-primary-base); margin-right: var(--spacing-sm);"><i class="fab fa-instagram-square"></i></a>
+                    <a href="#" style="color: var(--color-primary-base);"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+
+            <!-- Direitos Autorais (Barra Inferior) -->
+            <div class="col-12" style="grid-column: span 12; text-align: center; border-top: 0.1rem solid var(--color-neutral-gray); padding-top: var(--spacing-sm); margin-top: var(--spacing-md);">
+                <p style="font-size: var(--font-size-small); margin-bottom: 0;">
+                    &copy; 2024 CONECTA-A3. Todos os direitos reservados.
+                </p>
+            </div>
+        </div>
     </footer>
 
-    <script src="js/script.js"></script>
-    
+    <!-- SCRIPT JS -->
+    <script src="js/script.min.js"></script>
+
 </body>
 </html>
